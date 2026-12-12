@@ -1,0 +1,135 @@
+/* 3D experience layer — metal-stool-shop */
+:root {
+  --tilt-max: 12deg;
+  --depth-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d, .product-card, .reveal-3d, .float-3d, .hero-3d-layer {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .tilt-3d .tilt-glare { display: none !important; }
+}
+
+/* Product cards — perspective scene */
+.products-grid,
+#products-grid,
+.grid.grid-cols-2,
+#amazing .grid {
+  perspective: 1200px;
+}
+
+.product-card.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+  position: relative;
+  transform: translateZ(0);
+}
+
+.product-card.tilt-3d:hover {
+  box-shadow: var(--depth-shadow);
+  z-index: 5;
+}
+
+.product-card.tilt-3d .relative,
+.product-card.tilt-3d img {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card.tilt-3d:hover img {
+  transform: translateZ(28px) scale(1.04);
+  filter: drop-shadow(0 16px 20px rgba(0,0,0,0.18));
+}
+
+.product-card.tilt-3d .p-3,
+.product-card.tilt-3d .p-4 {
+  transform: translateZ(18px);
+}
+
+.product-card.tilt-3d .quick-add-btn {
+  transform: translateZ(32px);
+  transition: transform 0.25s ease, background 0.2s;
+}
+.product-card.tilt-3d:hover .quick-add-btn {
+  transform: translateZ(40px) scale(1.02);
+}
+
+/* Specular glare following cursor */
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  mix-blend-mode: soft-light;
+  z-index: 4;
+}
+.product-card.tilt-3d:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Floating soft motion for hero / badges */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) translateZ(0); }
+  50% { transform: translateY(-10px) translateZ(12px); }
+}
+.float-3d {
+  animation: floatY 4.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Scroll reveal with depth */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(8deg) translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0);
+}
+
+/* Hero depth layers */
+.hero-3d-scene {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.hero-3d-layer {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease-out;
+}
+
+/* Category chips lift */
+.cat-3d {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+.cat-3d:hover {
+  transform: translateY(-4px) translateZ(12px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+/* Support FAB pulse depth */
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(239, 64, 86, 0.35); transform: translateZ(0) scale(1); }
+  50% { box-shadow: 0 12px 32px rgba(239, 64, 86, 0.55); transform: translateZ(8px) scale(1.05); }
+}
+#support-fab {
+  animation: fabPulse 2.8s ease-in-out infinite;
+}
+
+/* Buttons press 3D */
+.btn-3d {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+}
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+}
